@@ -6,6 +6,15 @@
 
 # Android
 
+## Tutoriels vidéos
+
+Des tutoriels vidéos ont été réalisées pour vous aider lors du déploiement de vos manuels numériques. En plus de ces tutoriaux, n'hésitez pas à consulter la documentation détaillée ci dessous.
+
+- **Installation manuelle** : https://www.youtube.com/watch?v=0j03nXs6mAU&index=8&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v
+- **Airwatch** : https://www.youtube.com/watch?v=CC2kGDODG2M&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v&index=1
+- **Kwartz** : https://www.youtube.com/watch?v=fiQ-RHSMwL8&index=4&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v
+- **Sqool** : https://www.youtube.com/watch?v=mD5GsDY7qvs&index=5&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v
+
 ## Installation de l'appli
 
 1. [depuis le Play Store](https://play.google.com/store/apps/developer?id=Lelivrescolaire.fr) – le plus simple
