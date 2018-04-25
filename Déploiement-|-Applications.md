@@ -1,7 +1,7 @@
-1. [Android](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/D%C3%A9ploiement-%7C-Applications#android)
-2. [iOS](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/D%C3%A9ploiement-%7C-Applications#ios)
-3. [Desktop (Windows, Mac, Linux)](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/D%C3%A9ploiement-%7C-Applications#desktop-pc-mac-linux)
-3. [URL Scheme](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/D%C3%A9ploiement-%7C-Applications#url-scheme)
+1. [Android](https://github.com/lelivrescolaire/documentation/wiki/D%C3%A9ploiement-%7C-Applications#android)
+2. [iOS](https://github.com/lelivrescolaire/documentation/wiki/D%C3%A9ploiement-%7C-Applications#ios)
+3. [Desktop (Windows, Mac, Linux)](https://github.com/lelivrescolaire/documentation/wiki/D%C3%A9ploiement-%7C-Applications#desktop-windows-mac-linux)
+3. [URL Scheme](https://github.com/lelivrescolaire/documentation/wiki/D%C3%A9ploiement-%7C-Applications#url-scheme)
 
 ---
 
