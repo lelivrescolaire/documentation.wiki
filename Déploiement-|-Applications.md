@@ -1,5 +1,6 @@
 1. [Android](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/D%C3%A9ploiement-%7C-Applications#android)
 2. [iOS](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/D%C3%A9ploiement-%7C-Applications#ios)
+3. [Desktop (Windows, Mac, Linux)](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/D%C3%A9ploiement-%7C-Applications#desktop-pc-mac-linux)
 3. [URL Scheme](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/D%C3%A9ploiement-%7C-Applications#url-scheme)
 
 ---
@@ -101,6 +102,9 @@ Des tutoriels vidéos ont été réalisées pour différentes plateformes afin d
 
 Voici également un tutoriel vidéo pour une installation manuelle : https://www.youtube.com/watch?v=nid_xGFfSB4&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v&index=9
 
+# Desktop (Windows, Mac, Linux)
+
+_En cours de rédaction._
 
 # URL Scheme
 
