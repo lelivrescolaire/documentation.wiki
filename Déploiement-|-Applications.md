@@ -16,14 +16,14 @@ Des tutoriels vidéos ont été réalisées pour vous aider lors du déploiement
 - **Kwartz** : https://www.youtube.com/watch?v=fiQ-RHSMwL8&index=4&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v
 - **Sqool** : https://www.youtube.com/watch?v=mD5GsDY7qvs&index=5&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v
 
-## Installation de l'appli
+## Installation de l'application (APK)
 
 1. [depuis le Play Store](https://play.google.com/store/apps/developer?id=Lelivrescolaire.fr) – le plus simple
 2. avec un système de MDM, à partir de l'APK, téléchargée depuis http://build.lelivrescolaire.fr/tablette/android/latest
 
 Si l'installation échoue, il se peut que ce soit parce que plusieurs utilisateurs sont déclarés sur la tablette. Aller dans Android > Paramètres > Applications et vérifier que toutes les applications LLS sont bien désinstallées pour tous les utilisateurs
 
-## Installation des données
+## Installation des données (ZIP)
 
 ### depuis le Play Store
 
