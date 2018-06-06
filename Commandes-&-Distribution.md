@@ -1,9 +1,9 @@
 # Workflow de commande automatique
 
-1. [Récupération du catalogue produit](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-catalogue-produit)
-2. [Commander pour une établissement](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#passage-dune-commande)
-3. [Récupérer le statut de la commande](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-statut-dune-commande)
-4. [Réaliser une commande complémentaire](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#r%C3%A9aliser-une-commande-compl%C3%A9mentaire)
+1. [Récupération du catalogue produit](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-catalogue-produit)
+2. [Commander pour une établissement](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#passage-dune-commande)
+3. [Récupérer le statut de la commande](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-statut-dune-commande)
+4. [Réaliser une commande complémentaire](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9aliser-une-commande-compl%C3%A9mentaire)
 
 ## Environnements
 
@@ -25,18 +25,20 @@ Format de sortie : JSON
 Exemple de produit de type manuel numérique : 
 ```
 {
-  id: 12345,
-  reference: "Français 5e 2016",
-  price: 499,
+  id: "01t0Y000001BBJOQA4",
+  reference: "Numerique_2017-Français 5e - Manuel numérique interactif",
+  price: 4,
+  ean: "9791090910270"
 }
 ```
 
 Exemple de produit de type pack : 
 ```
 {
-  id: 4567,
-  reference: "Pack 5e",
-  price: 1999,
+  id: "01t0Y000001rBbtQAE",
+  reference: "Numerique_2017-Pack numérique 5e toutes matières",
+  price: 19,
+  ean: "9791090910386"
 }
 ```
 
@@ -47,13 +49,13 @@ API : `POST https://api(-dev).lelivrescolaire.fr/sales/commands`
 Les paramètres d'entrée et de sortie sont au format JSON.
 **Paramètres d'entrée : **
 - `uai` : UAI du collège à l'origine de la commande
-- `products` : Tableau des produits souhaités. Chaque produit est sous le format `{ id: <ID_PRODUCT>, quantity: <QUANTITE_SOUHAITEE> }`
+- `products` : Tableau des produits souhaités. Chaque produit est sous le format `{ <EAN_PRODUCT>: <QUANTITE_SOUHAITEE> }`
 
 Exemple d'envoi : 
 ```
 {
-	"uai":"0010079F",
-	"products": {"9791090910300":10}
+  "uai":"0010079F",
+  "products": {"9791090910300":10}
 }
 ```
 
@@ -73,15 +75,7 @@ Exemple d'envoi :
             "expiredAt": 1533106954000,
             "credits": 12,
             "code": "FY9AU75KJ",
-            "creditsLeft": 12,
-            "order": 5168623,
-            "devices": [],
-            "books": [
-                1374088,
-                1374085,
-                1374082,
-                1335887
-            ]
+            "creditsLeft": 12
         }
     ]
 }
@@ -103,11 +97,29 @@ APIs :
 
 Code de réponse : `200`
 
-Format d'une commande : `{ id: 123, license: "ABCD", "uai": "007ECDT" }`. 
-* `id` correspond à l'identifiant unique de votre commande, et est à conserver pour obtenir son statut. 
-* `license` contient le code licence permettant l'accès aux manuels numériques commandés.
-* `uai` correspond à l'UAI de l'établissement scolaire lié à la commande
+Format d'une commande : 
+```
+{
+    "id": 5168623,
+    "quantity": 10,
+    "createdAt": 1525427704444,
+    "school": "0010079F",
+    "licenses": [
+        {
+            "id": 5168624,
+            "createdAt": 1525427705147,
+            "expiredAt": 1533106954000,
+            "credits": 12,
+            "code": "FY9AU75KJ",
+            "creditsLeft": 12
+        }
+    ]
+}
+```
 
 ## Réaliser une commande complémentaire
 
-Si vous souhaitez réaliser un complément de commande pour un établissement, il vous suffit de repasser par le [workflow de commande initial](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#passage-dune-commande).
+Si vous souhaitez réaliser un complément de commande pour un établissement, il vous suffit de repasser par le [workflow de commande initial](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#passage-dune-commande).
+
+### Comment garder le même code licence pour une commande complémentaire ?
+Si vous souhaitez appliquer un code licence existant à une commande complémentaire, vous pouvez passer au webservice le code licence souhaité. Si celui-ci est bien lié à l'établissement demandé, la licence sera mise à jour avec les quantités envoyées par cette commande complémentaire.
