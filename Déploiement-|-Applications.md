@@ -19,9 +19,7 @@ Des tutoriels vidéos ont été réalisées pour vous aider lors du déploiement
 ## Installation de l'appli
 
 1. [depuis le Play Store](https://play.google.com/store/apps/developer?id=Lelivrescolaire.fr) – le plus simple
-1. avec un système de MDM, à partir de l'APK, téléchargée depuis http://build.lelivrescolaire.fr/tablette/android/latest
-1. depuis un lien Bitrise (interne uniquement)
-1. un build debug envoyé par un développeur – à éviter (interne uniquement)
+2. avec un système de MDM, à partir de l'APK, téléchargée depuis http://build.lelivrescolaire.fr/tablette/android/latest
 
 Si l'installation échoue, il se peut que ce soit parce que plusieurs utilisateurs sont déclarés sur la tablette. Aller dans Android > Paramètres > Applications et vérifier que toutes les applications LLS sont bien désinstallées pour tous les utilisateurs
 
