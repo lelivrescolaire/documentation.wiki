@@ -3,7 +3,7 @@
 1. [Récupération du catalogue produit](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-catalogue-produit)
 2. [Commander pour une établissement](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#passage-dune-commande)
 3. [Récupérer le statut de la commande](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-statut-dune-commande)
-4. [Réaliser une commande complémentaire](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9aliser-une-commande-compl%C3%A9mentaire)
+4. [Réaliser une commande complémentaire pour un établissement](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9aliser-une-commande-compl%C3%A9mentaire-pour-un-%C3%A9tablissement)
 
 ## Environnements
 
@@ -117,9 +117,49 @@ Format d'une commande :
 }
 ```
 
-## Réaliser une commande complémentaire
+## Réaliser une commande complémentaire pour un établissement
 
-Si vous souhaitez réaliser un complément de commande pour un établissement, il vous suffit de repasser par le [workflow de commande initial](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#passage-dune-commande).
+### OPTION 1: Je souhaite générer un nouveau code licence
 
-### Comment garder le même code licence pour une commande complémentaire ?
-Si vous souhaitez appliquer un code licence existant à une commande complémentaire, vous pouvez passer au webservice le code licence souhaité. Si celui-ci est bien lié à l'établissement demandé, la licence sera mise à jour avec les quantités envoyées par cette commande complémentaire.
+Si vous souhaitez réaliser une nouvelle commande pour un établissement, il vous suffit de repasser par le [workflow de commande initial](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#passage-dune-commande).
+
+### OPTION 2: Je souhaite garder le même code licence
+
+API : `PUT https://api(-dev).lelivrescolaire.fr/sales/commands/:commandId`
+
+avec `commandId` le paramètre `id` renvoyé lors de la création de la commande
+
+Les paramètres d'entrée et de sortie sont au format JSON.
+**Paramètres d'entrée : **
+- `products` : Tableau des produits souhaités. Chaque produit est sous le format `{ <EAN_PRODUCT>: <QUANTITE_SOUHAITEE> }`
+
+Exemple d'envoi : 
+```
+{
+  "products": {"9791090910300":20}
+}
+```
+
+ce qui correspond à `20` exemplaires complémentaires du produit `9791090910300`.
+
+**Retour d'appel**
+* Code de réponse : `200`
+* Contenu de la réponse : 
+```
+{
+    "id": 5168623,
+    "quantity": 10,
+    "createdAt": 1525427704444,
+    "school": "0010079F",
+    "licenses": [
+        {
+            "id": 5168624,
+            "createdAt": 1525427705147,
+            "expiredAt": 1533106954000,
+            "credits": 124,
+            "code": "FY9AU75KJ",
+            "creditsLeft": 124
+        }
+    ]
+}
+```
