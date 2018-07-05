@@ -64,22 +64,20 @@ Exemple d'envoi :
 * Contenu de la réponse : 
 ```
 {
-    "id": 5168623,
-    "quantity": 10,
-    "createdAt": 1525427704444,
-    "school": "0010079F",
-    "licenses": [
-        {
-            "id": 5168624,
-            "createdAt": 1525427705147,
-            "expiredAt": 1533106954000,
-            "credits": 12,
-            "code": "FY9AU75KJ",
-            "creditsLeft": 12
-        }
-    ]
+    "school": "0941091A",
+    "code": "Y5WWH7O",
+    "credits": 378,
+    "createdAt": "2018-07-05T05:26:31.224Z",
+    "expiredAt": "2019-08-01T16:41:21.000Z"
 }
 ```
+
+**Détail**
+* `school` : UAI de l'établissement concerné
+* `code` : code licence à utiliser pour l'activation des applications
+* `credits` : estimation du nombre d'appareils autorisés. Cette information est surtout utile pour constater la prise en compte d'une mise à jour de commande.
+* `createdAt` : date de création de la licence au format ISO 8601
+* `expiredAt` : date d'expiration de la licence au format ISO 8601
 
 **Codes d'erreur**
 * `401` : erreur d'authentification, probablement du à l'`apiKey`
@@ -89,9 +87,8 @@ Exemple d'envoi :
 
 
 APIs : 
-* Via l'ID de la commande : `GET https://api(-dev).lelivrescolaire.fr/sales/commands/:commandId`. Renvoie une commande unique.
+* Via le code de la licence : `GET https://api(-dev).lelivrescolaire.fr/sales/commands/:code`. Renvoie une licence unique.
 
-* Via l'UAI de l'établissement : `GET https://api(-dev).lelivrescolaire.fr/sales/schools/:UAI`. Renvoie la liste des commandes liées à l'établissement.
 
 **Retour d'appel**
 
@@ -100,20 +97,11 @@ Code de réponse : `200`
 Format d'une commande : 
 ```
 {
-    "id": 5168623,
-    "quantity": 10,
-    "createdAt": 1525427704444,
-    "school": "0010079F",
-    "licenses": [
-        {
-            "id": 5168624,
-            "createdAt": 1525427705147,
-            "expiredAt": 1533106954000,
-            "credits": 12,
-            "code": "FY9AU75KJ",
-            "creditsLeft": 12
-        }
-    ]
+    "school": "0941091A",
+    "code": "Y5WWH7O",
+    "credits": 378,
+    "createdAt": "2018-07-05T05:26:31.224Z",
+    "expiredAt": "2019-08-01T16:41:21.000Z"
 }
 ```
 
@@ -125,9 +113,9 @@ Si vous souhaitez réaliser une nouvelle commande pour un établissement, il vou
 
 ### OPTION 2: Je souhaite garder le même code licence
 
-API : `PUT https://api(-dev).lelivrescolaire.fr/sales/commands/:commandId`
+API : `PUT https://api(-dev).lelivrescolaire.fr/sales/commands/:code`
 
-avec `commandId` le paramètre `id` renvoyé lors de la création de la commande
+avec `code` le paramètre `code` renvoyé lors de la création de la commande
 
 Les paramètres d'entrée et de sortie sont au format JSON.
 **Paramètres d'entrée : **
@@ -147,19 +135,10 @@ ce qui correspond à `20` exemplaires complémentaires du produit `9791090910300
 * Contenu de la réponse : 
 ```
 {
-    "id": 5168623,
-    "quantity": 10,
-    "createdAt": 1525427704444,
-    "school": "0010079F",
-    "licenses": [
-        {
-            "id": 5168624,
-            "createdAt": 1525427705147,
-            "expiredAt": 1533106954000,
-            "credits": 124,
-            "code": "FY9AU75KJ",
-            "creditsLeft": 124
-        }
-    ]
+    "school": "0941091A",
+    "code": "Y5WWH7O",
+    "credits": 403,
+    "createdAt": "2018-07-05T05:26:31.224Z",
+    "expiredAt": "2019-08-01T16:41:21.000Z"
 }
 ```
