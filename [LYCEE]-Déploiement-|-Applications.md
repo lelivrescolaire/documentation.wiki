@@ -18,24 +18,24 @@ Pour cela, vous pouvez simplement utiliser l'utilitaire suivant : [@TODO]
 
 # J'utilise un logiciel pour installer les manuels numériques :
 
-1. [Airwatch](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-2. [Kwartz](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-3. [SQOOL](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-4. [Jamf Pro / Casper Suite](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-5. [ZuluDesk](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-5. [MobileIron](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-5. [Cisco Meraki](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+1. [Airwatch](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications)
+2. [Kwartz](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#kwartz)
+3. [SQOOL](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#sqool)
+4. [Jamf Pro / Casper Suite](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#jamf-pro--casper-suite)
+5. [ZuluDesk](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#zuludesk)
+5. [MobileIron](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#mobileiron)
+5. [Cisco Meraki](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#cisco-meraki)
 
 # J'installe moi-même les manuels numériques
-1. [Installation manuelle](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-2. [Installation depuis un serveur local (http://), un serveur distant (http://) ou un emplacement fichier (file://)](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-3. [Installation depuis une carte SD](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-4. [Lecture directe depuis sur carte SD](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
-4. [Installation sur des ordinateurs en réseau](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+1. [Installation manuelle](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#installation-manuelle)
+2. [Installation depuis un serveur local (http://), un serveur distant (http://) ou un emplacement fichier (file://)](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#installation-depuis-un-serveur-local-http-un-serveur-distant-http-ou-un-emplacement-fichier-file)
+3. [Installation depuis une carte SD](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#installation-depuis-une-carte-sd)
+4. [Lecture directe depuis sur carte SD](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#lecture-directe-depuis-sur-carte-sd)
+4. [Installation sur des ordinateurs en réseau](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#installation-sur-des-ordinateurs-en-r%C3%A9seau)
 
 # Aller plus loin
 
- 1. [API complète de l'application (URL Scheme)](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+ 1. [API complète de l'application (URL Scheme)](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#api-de-lapplication-url-scheme)
 
 
 ## Airwatch
@@ -200,16 +200,15 @@ lls://commands/user-login/resource-open?username=test&password=pswd&bookId=84762
 
 ## Liste des commandes disponibles
 
-1. [Charger des contenus de manuels ]()
-2. [Supprimer des contenus de manuels]()
-3. [Mettre à jour des contenus de manuels]()
-4. [Remise à 0 (reset) de l'application]()
-5. [Mettre à jour des contenus de manuels]()
-6. [Ouvrir un manuel, une page ou un document]()
-7. [Activer une licence]()
-8. [Désactiver une licence]()
-9. [Connecter un utilisateur]()
-10. [Déconnecter un utilisateur]() 
+1. [Charger des contenus de manuels ](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#charger-du-contenu--llscommandscontent-load)
+2. [Supprimer des contenus de manuels](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#supprimer-du-contenu--llscommandscontent-destroy)
+3. [Mettre à jour des contenus de manuels](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#mettre-%C3%A0-jour-du-contenu--llscommandscontent-update)
+4. [Remise à 0 (reset) de l'application](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#remise-%C3%A0-0-de-lapplication--llscommandsreset)
+6. [Ouvrir un manuel, une page ou un document](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#ouvrir-une-ressource--llscommandsresource-open)
+7. [Activer une licence](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#activer-une-licence--llscommandslicense-activate)
+8. [Désactiver une licence](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#d%C3%A9sactiver-une-licence--llscommandslicense-remove)
+9. [Connecter un utilisateur](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#connecter-un-utilisateur--llscommandsuser-login)
+10. [Déconnecter un utilisateur](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#d%C3%A9connecter-un-utilisateur--llscommandsuser-logout) 
 
 ### Commandes relatives au contenu
 
