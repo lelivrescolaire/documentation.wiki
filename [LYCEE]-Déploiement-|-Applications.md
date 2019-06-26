@@ -1,39 +1,178 @@
+# Avant toute chose...
 
-1. [Android](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#android)
-2. [iOS](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#ios)
-3. [Desktop (Windows, Mac, Linux)](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#desktop-windows-mac-linux)
-3. [URL Scheme](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+### 1. Téléchargez l'application
+Quel que soit votre méthode d'installation, vous aurez besoin d'installer l'application "Lelivrescolaire.fr Lycée". Vous trouverez ci-dessous les liens de téléchargement correspond aux différentes plateformes :
 
----
+ - AppStore : [https://apps.apple.com/fr/app/lelivrescolaire-fr-lyc%C3%A9e/id1455239230](https://apps.apple.com/fr/app/lelivrescolaire-fr-lyc%C3%A9e/id1455239230)
+ - PlayStore : [https://play.google.com/store/apps/details?id=fr.lelivrescolaire.lycee&hl=fr_FR](https://play.google.com/store/apps/details?id=fr.lelivrescolaire.lycee&hl=fr_FR)
+ - Windows 7-8-10 *64 bits* :
+ - Windows 7-8-10 *32 bits* :
+ - MacOS : 
+ - Linux (Ubuntu, Debian) : 
 
-# Android
+### 2. Récupérez les contenus *(optionnel)*
 
-## Tutoriels vidéos
+Si vous prévoyez de **ne pas télécharger le contenu sur chaque appareil manuellement,** vous allez avoir besoin de récupérer les contenus à déployer sous forme de fichier `.ZIP`.
 
-## Installation de l'appli
+Pour cela, vous pouvez simplement utiliser l'utilitaire suivant : [@TODO]
 
-## Installation des données
+# J'utilise un logiciel pour installer les manuels numériques :
 
-### depuis le Play Store
+1. [Airwatch](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+2. [Kwartz](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+3. [SQOOL](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+4. [Jamf Pro / Casper Suite](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+5. [ZuluDesk](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+5. [MobileIron](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+5. [Cisco Meraki](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+
+# J'installe moi-même les manuels numériques
+1. [Installation manuelle](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+2. [Installation depuis un serveur local (http://), un serveur distant (http://) ou un emplacement fichier (file://)](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+3. [Installation depuis une carte SD](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+4. [Lecture directe depuis sur carte SD](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+4. [Installation sur des ordinateurs en réseau](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
+
+# Aller plus loin
+
+ 1. [API complète de l'application (URL Scheme)](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#url-scheme)
 
 
+## Airwatch
 
-### sur carte SD amovible
+1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](http://test.com)
+2. Rendez-vous dans la console web AirWatch
+3. Dans l'onglet Applications et livres, choisir Affichage en liste et ajoutez l'application "Lelivrescolaire.fr Lycée" ([comment récupérer l'application ?](http://test.com)) 
+4. Dans l'onglet `Applications et livres`, allez à l'onglet `Web` et cliquez `Ajouter application` avec les paramètres suivants: 
+   - **Plateforme**:  `Android`, 
+    - **URL** : `lls://commands/license-activate/content-load/?path=file%3A%2F%2F%2Fstorage%2Fsdcard1%2Fall.zip&code=LICENSE` (en remplaçant `LICENSE` par la license réelle et le paramètre `path` par l'emplacement du fichier zip des livres), 
+    - **Activez** `Déploiement automatique` et `Ajouter à l'écran d'accueil`
+    
+5.   Affecter les applications et sites web aux terminaux visés.
+    
+6.   Une fois l'installation terminée, sur chaque tablette ouvrir le raccourci pour terminer la configuration
+
+## Kwartz
+
+1. Créez un équipement pilote en installant sur une tablette l'application "Lelivrescolaire.fr Lycée" ([comment récupérer l'application ?](http://test.com)) 
+
+2. S'assurer que cet équipement pilote est connecté à Kwartz
+    
+3. [Téléchargez le ZIP contenant les contenus des manuels à déployer](http://test.com)    
+
+4. Allez sur la console web de Kwartz
+
+5. Dans l'onglet `Documents`, choisir `Raccourcis`, saisir une URL simple et existante comme  [www.android.com](http://www.android.com/) puis `Ajouter`
+
+6. Cliquer sur l'URL pour l'éditer et changer l'adresse en `lls://commands/license-activate/content-load/?path=file%3A%2F%2F%2Fstorage%2Fsdcard1%2Fall.zip&code=LICENSE` (en remplaçant `LICENSE` par la license réelle et le paramètre `path` par l'emplacement du fichier zip des livres), 
+    
+7.   Dans l'onglet `Profil`, faire `Nouveau profil` et y ajouter le raccourci défini précédemment
+    
+8.   Envoyer le profil sur l'équipement pilote
+    
+9.   Dans l'onglet `Équipements`, sélectionner l'équipement pilote et faire `Stocker la configuration`, ce qui va envoyer les applications installées sur l'équipement pilote vers le serveur Kwartz
+    
+10.   Déployer la configuration sur toutes les tablettes depuis l'onglet `Déploiement`
+    
+
+11.   Sur chaque tablette ouvrir le raccourci pour terminer la configuration
+
+## SQOOL
+
+**@REFAIRE AVEC LA LOGIQUE 1 APPLICATION**
+
+## Jamf Pro / Casper Suite
+
+Tutoriel vidéo : [https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v&index=1](https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v&index=1)
+
+[@TODO : à refaire avec l'application lycée]
+
+## ZuluDesk
+
+1. Cliquez sur `Apps` puis `Ajoutez une app`
+
+2. cherchez `lelivrescolaire.fr` puis cliquez sur `Ajouter` pour l'application `Lelivrescolaire.fr Lycée`
+
+3. Sélectionnez le groupe d'appareil auquel rattacher l'application
+
+4. Cliquez sur le bouton `Réglages` puis réglez sur `Change to automatic installation`
+
+5. Si vous n’êtes pas en « Volume Program Purchase » , un message va apparaitre sur les tablette pour valider l’installation de l’application. `Validez` et l’application s’installera automatiquement
+
+6. Retournez sur la liste de vos applications sur ZuluDesk. Editez l'application Lelivrescolaire.fr Lycée. 
+
+7. Cliquez sur `Options avancées` puis `Appliquer la configuration gérée ` puis copiez-collez le texte suivant en remplaçant `1234` par le code licence que vous avez reçu : 
+```
+<plist version="1.0">
+<dict>
+<key>code</key>
+<string>1234</string>
+</dict>
+</plist>
+```
+
+8. Lancer l’application. Grâce à la configuration, elle va se connecter automatiquement avec votre code licence. Vous devriez voir un message de confirmation
+
+9. Une fois que vous avez lancé l’application sur tous les iPads, **vous pouvez supprimer la configuration dans Zuludesk** car celle-ci n’est plus utile. Pour cela, retourner dans l’édition de l’application, décochez la case `Application la configuration Gérée` et enregistrez vos modifications. Rassurez-vous, la licence sera toujours enregistrée sur les iPads. 
+
+**[@TODO : comment gérer le déploiement de contenu ?]** 
+
+## MobileIron
+
+[Lien vers la documentation MobileIron](https://www.evernote.com/shard/s50/client/snv?noteGuid=bd02e628-0d32-40c3-9c2d-6996b165a215&noteKey=7fb4d70abba2faf0&sn=https%3A%2F%2Fwww.evernote.com%2Fshard%2Fs50%2Fsh%2Fbd02e628-0d32-40c3-9c2d-6996b165a215%2F7fb4d70abba2faf0&title=Installation%2Bdes%2Bapplications%2BLelivrescolaire%2Bvia%2Ble%2BMDM%2BMobileIron)
+
+***Cette documentation est spécifique aux applications de collège, mais les manipulations à effectuer sont les mêmes avec l'application `Lelivrescolaire.fr Lycée`***
+
+## Cisco Meraki
+
+[Lien vers la documentation Cisco Meraki](https://www.evernote.com/shard/s50/client/snv?noteGuid=e7288731-b5b3-43b0-b244-bbaeb006ad4e&noteKey=e3e8e0d089b02fc6feadfb1b4784b1ba&sn=https%3A%2F%2Fwww.evernote.com%2Fshard%2Fs50%2Fsh%2Fe7288731-b5b3-43b0-b244-bbaeb006ad4e%2Fe3e8e0d089b02fc6feadfb1b4784b1ba&title=Installation%2Bdes%2Bapplications%2BLelivrescolaire%2Bvia%2Ble%2BMDM%2BMeraki%2Bde%2BCisco)
+
+***Cette documentation est spécifique aux applications de collège, mais les manipulations à effectuer sont les mêmes avec l'application `Lelivrescolaire.fr Lycée`***
 
 
+## Installation manuelle
 
-### par commandes MDM
+[@TODO]
 
+## Installation depuis un serveur local (http://), un serveur distant (http://) ou un emplacement fichier (file://)
 
+[@TODO]
 
-# iOS
+## Installation depuis une carte SD
 
+1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](http://test.com)    
 
-# Desktop (Windows, Mac, Linux)
+ 2. S’il n’existe pas, créer le répertoire `Carte SD > Android > data > fr.lelivrescolaire.lycee > files`
 
+ 3. Ajoutez le fichier ZIP dans ce dossier files
 
+ 4. Utilisez les commandes `content-load` et `license-activate` pour procéder à la copie du contenu sur l'appareil et activer la licence : 
+```
+lls://commands/license-activate/content-load?code=LICENSE&path=sdcard://fr.lelivrescolaire.fr/files/monzip.zip
+```
+en remplaçant `LICENSE` par le code licence de l'établissement et le paramètre `path` par l'emplacement du fichier zip 
 
-# URL Scheme
+5. Vous devriez avoir un message de confirmation d'installation / activation
+
+## Lecture directe depuis sur carte SD
+
+Étapes à réaliser pour permettre la lecture sur carte SD
+
+1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](http://test.com)    
+
+2.   s'il n'existe pas, créer le répertoire `Carte SD" > Android > data > fr.lelivrescolaire.lycee > files`
+    
+3.  Dezipper le fichier ZIP fourni dans le répertoire files, ce qui doit donner une structure comme :
+
+![structure de fichiers](https://s3-eu-west-1.amazonaws.com/lls-public-ressources/app-tablette/screenshot.png)
+
+4. L'application va alors lire directement les contenus sur la carte SD !
+
+## Installation sur des ordinateurs en réseau
+
+[@TODO]
+
+## API de l'application (URL Scheme)
 
 Les applications Lelivrescolaire.fr offrent plusieurs commandes "URL Scheme" sous le format `lls://commands/[command_name]`. Certaines commandes nécessitent des paramètres. Le format est alors : `lls://commands/[command_name]?[paramètres]`. 
 
@@ -78,13 +217,23 @@ lls://commands/user-login/resource-open?username=test&password=pswd&bookId=84762
 
 Paramètres :
 - `bookIds`  | _optional_ | Array\<Int> : liste des IDs des manuels à télécharger dans le cas d'un chargement souhaité en mode "online"
-- `path` | _optional_ | String : lien vers un dossier contenant les ZIPs de contenu à traiter par l'application. Tous les schémas d'URLs sont à priori disponibles : `http(s)://`, `file://`, `sd://`. Les ZIPs doivent être nommés sous la forme `<ID_BOOK>.zip`, par exemple `28362233.zip`.
+- `path` | _optional_ | String : lien vers un dossier contenant les ZIPs de contenu à traiter par l'application. Tous les schémas d'URLs sont à priori disponibles : `http(s)://`, `file://`, `sd://`. 
+
+Le zip doit contenir les chapitres sous la forme : 
+```
+mycontent.zip
++-chapter1id
+| +-media
+| +-page1.json
+| +-page2.json
++-chapter2id
+```
 
 Fonctionnement :
 
 1. Si aucun paramètre n'est renseigné, l'application va lire la licence courante et télécharger tous les manuels de cette licence. Si aucune licence n'est disponible, la commande indique qu'elle ne peut pas être exécutée.
-2. Si le paramètre `bookIds` est renseigné, l'application va télécharger tous les contenus correspondant à ces manuels.
-3. Si le paramètre `path` est renseigné, l'application va récupérer l'ensemble des fichiers `.zip` disponibles dans le dossier cible, et les traiter pour intégrer les contenus.
+2. Si le paramètre `bookIds` est renseigné, l'application va télécharger tous les contenus correspondant à ces manuels (sans tenir compte de la licence).
+3. Si le paramètre `path` est renseigné, l'application va récupérer l'ensemble des fichiers `.zip` disponibles dans le dossier cible, et les traiter pour intégrer les contenus (sans tenir compte de la licence).
 
 #### Supprimer du contenu : `lls://commands/content-destroy`
 
@@ -99,14 +248,23 @@ Fonctionnement :
 
 Paramètres :
 - `bookIds`  | _optional_ | Array\<Int> : liste des IDs des manuels à télécharger dans le cas d'un chargement souhaité en mode "online"
-- `path` | _optional_ | String : lien vers un dossier contenant les ZIPs de contenu à traiter par l'application. Tous les schémas d'URLs sont à priori disponibles : `http(s)://`, `file://`, `sd://`. Les ZIPs doivent être nommés sous la forme `<ID_BOOK>.zip`, par exemple `28362233.zip`.
+- `path` | _optional_ | String : lien vers un dossier contenant les ZIPs de contenu à traiter par l'application. Tous les schémas d'URLs sont à priori disponibles : `http(s)://`, `file://`, `sd://`. 
 
+Le zip doit contenir les chapitres sous la forme : 
+```
+mycontent.zip
++-chapter1id
+| +-media
+| +-page1.json
+| +-page2.json
++-chapter2id
+```
 
 Fonctionnement :
 
 1. Si aucun paramètre n'est renseignée, l'application va essayer de mettre à jour l'ensemble des manuels nécessitant une mise à jour de contenu.
-2. Si le paramètre `bookIds` est renseigné, l'application va essayer de mettre à jour l'ensemble des manuels correspondant
-3. Si le paramètre `path` est renseigné, l'application va récupérer les contenus `.zip` présents dans le dossier cible et mettre à jour les contenus correspondant dans l'application.
+2. Si le paramètre `bookIds` est renseigné, l'application va essayer de mettre à jour l'ensemble des manuels correspondant (sans tenir compte de la licence).
+3. Si le paramètre `path` est renseigné, l'application va récupérer les contenus `.zip` présents dans le dossier cible et mettre à jour les contenus correspondant dans l'application (sans tenir compte de la licence).
 
 ### Commandes relatives au "reset" de l'application
 
@@ -133,8 +291,8 @@ Fonctionnement :
 
 1. Si aucun paramètre n'est fourni, l'application se contente de se lancer
 2. Si `bookId` est renseigné, l'application s'ouvre sur le manuel correspondant
-3. Si `pageId` est renseigné l'application s'ouvre sur la page correspondante
-4. Si `docId` est renseigné, l'application accède au document `docId`
+3. Si `pageId` et `bookId` sont renseignés l'application s'ouvre sur la page correspondante
+4. Si `docId`, `pageId` et `bookId` sont renseignés, l'application accède au document `docId`
 
 ### Commandes relatives aux licences établissement
 
@@ -150,12 +308,11 @@ Fonctionnement :
 
 #### Désactiver une licence : `lls://commands/license-remove`
 
-Paramètres :
-- `code`  | _required_ | \<String> : Code de la licence à supprimer
+Paramètres : _aucun paramètre_
 
 Fonctionnement :
 
-1. Supprimer la licence correspondant à `code` de l'application
+1. Supprimer la licence de l'application si il en existe une en place
 
 ### Commandes relatives aux utilisateurs
 
@@ -178,3 +335,4 @@ Paramètres : _aucun paramètre_
 Fonctionnement :
 
 1. Déconnecte l'utilisateur courant
+
