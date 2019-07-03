@@ -1,3 +1,5 @@
+
+
 # Avant toute chose...
 
 ### 1. Téléchargez l'application
@@ -31,7 +33,10 @@ Pour cela, vous pouvez simplement utiliser l'utilitaire suivant : [@TODO]
 2. [Installation depuis un serveur local (http://), un serveur distant (http://) ou un emplacement fichier (file://)](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#installation-depuis-un-serveur-local-http-un-serveur-distant-http-ou-un-emplacement-fichier-file)
 3. [Installation depuis une carte SD](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#installation-depuis-une-carte-sd)
 4. [Lecture directe depuis sur carte SD](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#lecture-directe-depuis-sur-carte-sd)
-4. [Installation sur des ordinateurs en réseau](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#installation-sur-des-ordinateurs-en-r%C3%A9seau)
+5. [Installation sur des ordinateurs en réseau](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#installation-sur-des-ordinateurs-en-r%C3%A9seau)
+6. [Installation via FileSharing](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#installation-via-filesharing)
+6. [Installation via config file](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#activation-via-fichier-de-config)
+
 
 # Aller plus loin
 
@@ -40,7 +45,7 @@ Pour cela, vous pouvez simplement utiliser l'utilitaire suivant : [@TODO]
 
 ## Airwatch
 
-1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](http://test.com)
+1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](https://ci.lls.fr/build/latest/index.html)
 2. Rendez-vous dans la console web AirWatch
 3. Dans l'onglet Applications et livres, choisir Affichage en liste et ajoutez l'application "Lelivrescolaire.fr Lycée" ([comment récupérer l'application ?](http://test.com)) 
 4. Dans l'onglet `Applications et livres`, allez à l'onglet `Web` et cliquez `Ajouter application` avec les paramètres suivants: 
@@ -58,7 +63,7 @@ Pour cela, vous pouvez simplement utiliser l'utilitaire suivant : [@TODO]
 
 2. S'assurer que cet équipement pilote est connecté à Kwartz
     
-3. [Téléchargez le ZIP contenant les contenus des manuels à déployer](http://test.com)    
+3. [Téléchargez le ZIP contenant les contenus des manuels à déployer](https://ci.lls.fr/build/latest/index.html)    
 
 4. Allez sur la console web de Kwartz
 
@@ -136,11 +141,15 @@ Tutoriel vidéo : [https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ
 
 ## Installation depuis un serveur local (http://), un serveur distant (http://) ou un emplacement fichier (file://)
 
+*Disponibilité : iOS, Android, Windows, Linux, MacOS*
+
 [@TODO]
 
 ## Installation depuis une carte SD
 
-1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](http://test.com)    
+*Disponibilité : Android*
+
+1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](https://ci.lls.fr/build/latest/index.html)    
 
  2. S’il n’existe pas, créer le répertoire `Carte SD > Android > data > fr.lelivrescolaire.lycee > files`
 
@@ -156,9 +165,11 @@ en remplaçant `LICENSE` par le code licence de l'établissement et le paramètr
 
 ## Lecture directe depuis sur carte SD
 
+*Disponibilité : Android*
+
 Étapes à réaliser pour permettre la lecture sur carte SD
 
-1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](http://test.com)    
+1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](https://ci.lls.fr/build/latest/index.html)    
 
 2.   s'il n'existe pas, créer le répertoire `Carte SD" > Android > data > fr.lelivrescolaire.lycee > files`
     
@@ -170,7 +181,36 @@ en remplaçant `LICENSE` par le code licence de l'établissement et le paramètr
 
 ## Installation sur des ordinateurs en réseau
 
+*Disponibilité : Windows, Linux, MacOS*
+
 [@TODO]
+
+## Installation via FileSharing
+*Disponibilité : iOS*
+
+Cette méthode permet de charger les contenus en utilisant le répertoire `Documents`présent sur les iPads.
+
+1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](https://ci.lls.fr/build/latest/index.html)    
+2. Chargez les ZIPs qui vous intéressent dans le dossier `Documents`
+3. Lancez l'application, qui va alors détecter la présence des ZIPs et lancer l'installation des contenus
+
+## Activation via fichier de config
+*Disponibilité : iOS*
+
+**Cette méthode ne permet pas de télécharger les contenus pour en disposer hors-connexion,** mais permet d'activer les applications à partir du code licence de l'établissement, afin de permettre l'accès au contenu complet pour les utilisateur.
+
+Que ce soit via le MDM natif d'Apple ou d'autres MDM type ZuluDesk, plusieurs sysèmes donnent la possibilité d'appliquer une configuration à des flottes d'iPad dans un format `plist`.
+
+Pour activer des iPad par cette méthode, copiez-collez le texte suivant en remplaçant `1234` par le code licence que vous avez reçu : 
+```
+<plist version="1.0">
+<dict>
+<key>code</key>
+<string>1234</string>
+</dict>
+</plist>
+```
+
 
 ## API de l'application (URL Scheme)
 
@@ -202,7 +242,6 @@ lls://commands/user-login/resource-open?username=test&password=pswd&bookId=84762
 
 1. [Charger des contenus de manuels ](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#charger-du-contenu--llscommandscontent-load)
 2. [Supprimer des contenus de manuels](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#supprimer-du-contenu--llscommandscontent-destroy)
-3. [Mettre à jour des contenus de manuels](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#mettre-%C3%A0-jour-du-contenu--llscommandscontent-update)
 4. [Remise à 0 (reset) de l'application](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#remise-%C3%A0-0-de-lapplication--llscommandsreset)
 6. [Ouvrir un manuel, une page ou un document](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#ouvrir-une-ressource--llscommandsresource-open)
 7. [Activer une licence](https://github.com/lelivrescolaire/documentation/wiki/%5BLYCEE%5D-D%C3%A9ploiement-%7C-Applications#activer-une-licence--llscommandslicense-activate)
@@ -216,7 +255,7 @@ lls://commands/user-login/resource-open?username=test&password=pswd&bookId=84762
 
 Paramètres :
 - `bookIds`  | _optional_ | Array\<Int> : liste des IDs des manuels à télécharger dans le cas d'un chargement souhaité en mode "online"
-- `path` | _optional_ | String : lien vers un dossier contenant les ZIPs de contenu à traiter par l'application. Tous les schémas d'URLs sont à priori disponibles : `http(s)://`, `file://`, `sd://`. 
+- `path` | _optional_ | String : lien vers un ZIP de contenu à traiter par l'application. Tous les schémas d'URLs sont à priori disponibles : `http(s)://`, `file://`, `sd://`. 
 
 Le zip doit contenir les chapitres sous la forme : 
 ```
@@ -230,9 +269,25 @@ mycontent.zip
 
 Fonctionnement :
 
-1. Si aucun paramètre n'est renseigné, l'application va lire la licence courante et télécharger tous les manuels de cette licence. Si aucune licence n'est disponible, la commande indique qu'elle ne peut pas être exécutée.
+1. Si aucun paramètre n'est renseigné, l'application va lire la licence courante et télécharger tous les manuels de cette licence. Si aucune licence n'est disponible, la commande indique qu'elle ne peut pas être exécutée. 
+
+```
+Exemple : lls://commands/content-load
+```
+ 
 2. Si le paramètre `bookIds` est renseigné, l'application va télécharger tous les contenus correspondant à ces manuels (sans tenir compte de la licence).
-3. Si le paramètre `path` est renseigné, l'application va récupérer l'ensemble des fichiers `.zip` disponibles dans le dossier cible, et les traiter pour intégrer les contenus (sans tenir compte de la licence).
+
+```
+Exemple : lls://commands/content-load?bookIds=[6067403, 6067399]
+```
+ 
+3. Si le paramètre `path` est renseigné, l'application va récupérer le fichier `.zip` et le traiter pour intégrer les contenus (sans tenir compte de la licence).
+
+```
+Exemple : 
+ - path : file://somewhere/in/device/content.zip
+ - commande : lls://commands/content-load?path=file%3A%2F%2Fsomewhere%2Fin%2Fdevice%2Fcontent.zip
+```
 
 #### Supprimer du contenu : `lls://commands/content-destroy`
 
@@ -243,27 +298,9 @@ Fonctionnement :
 
 1. L'application prend la liste des `bookIds` donnés en paramètre, et supprime tous les contenus liés à ces manuels.
 
-#### Mettre à jour du contenu : `lls://commands/content-update`
-
-Paramètres :
-- `bookIds`  | _optional_ | Array\<Int> : liste des IDs des manuels à télécharger dans le cas d'un chargement souhaité en mode "online"
-- `path` | _optional_ | String : lien vers un dossier contenant les ZIPs de contenu à traiter par l'application. Tous les schémas d'URLs sont à priori disponibles : `http(s)://`, `file://`, `sd://`. 
-
-Le zip doit contenir les chapitres sous la forme : 
 ```
-mycontent.zip
-+-chapter1id
-| +-media
-| +-page1.json
-| +-page2.json
-+-chapter2id
+Exemple : lls://commands/content-destroy?bookIds=[6067403, 6067399]
 ```
-
-Fonctionnement :
-
-1. Si aucun paramètre n'est renseignée, l'application va essayer de mettre à jour l'ensemble des manuels nécessitant une mise à jour de contenu.
-2. Si le paramètre `bookIds` est renseigné, l'application va essayer de mettre à jour l'ensemble des manuels correspondant (sans tenir compte de la licence).
-3. Si le paramètre `path` est renseigné, l'application va récupérer les contenus `.zip` présents dans le dossier cible et mettre à jour les contenus correspondant dans l'application (sans tenir compte de la licence).
 
 ### Commandes relatives au "reset" de l'application
 
@@ -289,9 +326,21 @@ Paramètres :
 Fonctionnement :
 
 1. Si aucun paramètre n'est fourni, l'application se contente de se lancer
-2. Si `bookId` est renseigné, l'application s'ouvre sur le manuel correspondant
-3. Si `pageId` et `bookId` sont renseignés l'application s'ouvre sur la page correspondante
-4. Si `docId`, `pageId` et `bookId` sont renseignés, l'application accède au document `docId`
+```
+Exemple : lls://commands/resource-open
+```
+3. Si `bookId` est renseigné, l'application s'ouvre sur le manuel correspondant
+```
+Exemple : lls://commands/resource-open?bookId=6067403
+```
+4. Si `pageId` et `bookId` sont renseignés l'application s'ouvre sur la page correspondante
+```
+Exemple : lls://commands/resource-open?bookId=6067403&pageId=6826700
+```
+5. Si `docId`, `pageId` et `bookId` sont renseignés, l'application accède au document `docId`
+```
+Exemple : lls://commands/resource-open?bookId=6067403&pageId=6826700&docId=VNOf9t-vFoMr2mmtrFtTV
+```
 
 ### Commandes relatives aux licences établissement
 
@@ -304,6 +353,10 @@ Fonctionnement :
 
 1. Valide et ajoute la licence correspondant au `code` à l'application
 2. Montre une erreur dans le cas où le `code` n'est pas valide
+
+```
+Exemple : lls://commands/license-activate?code=MYCODE
+```
 
 #### Désactiver une licence : `lls://commands/license-remove`
 
@@ -325,7 +378,16 @@ Paramètres :
 Fonctionnement :
 
 1. Si `token` est renseigné, essaye d'authentifier l'utilisateur par token
+```
+Exemple : lls://commands/user-login?token=someusertoken
+```
+
 2. Si `username` ET `password` sont renseignés, essaye d'authentifier l'utilisateur par le couple `username` / `password`
+```
+Exemple : lls://commands/user-login?username=myUsername&password=myPaswd
+```
+
+**A noter** : le username et le password demandé correspondent à des comptes Lelivrescolaire.fr Utiliser des identifiants ENTs - par exemple - ne fonctionne pas.
 
 #### Déconnecter un utilisateur : `lls://commands/user-logout`
 
