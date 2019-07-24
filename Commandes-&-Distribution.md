@@ -1,10 +1,9 @@
 # Workflow de commande automatique
 
-1. [Récupération du catalogue produit](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-catalogue-produit)
-2. [Commander pour une établissement](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#passage-dune-commande)
-3. [Récupérer le statut de la commande](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-statut-dune-commande)
-4. [Réaliser une commande complémentaire pour un établissement](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#r%C3%A9aliser-une-commande-compl%C3%A9mentaire-pour-un-%C3%A9tablissement)
-5. [Créer les référents pour un ou plusieurs établissement(s)](https://github.com/lelivrescolaire/lelivrescolaire.fr/wiki/Commandes-&-Distribution#cr%C3%A9er-les-r%C3%A9f%C3%A9rents-pour-un-ou-plusieurs-%C3%A9tablissements)
+1. [Récupération du catalogue produit](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-catalogue-produit)
+2. [Commander pour un établissement](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#passage-dune-commande)
+3. [Récupérer le statut de la commande](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-statut-dune-commande)
+4. [Créer les référents pour un ou plusieurs établissement(s)](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#cr%C3%A9er-les-r%C3%A9f%C3%A9rents-pour-un-ou-plusieurs-%C3%A9tablissements)
 
 ## Environnements
 
@@ -28,7 +27,6 @@ Exemple de produit de type manuel numérique :
 {
   id: "01t0Y000001BBJOQA4",
   reference: "Numerique_2017-Français 5e - Manuel numérique interactif",
-  price: 4,
   ean: "9791090910270"
 }
 ```
@@ -38,7 +36,6 @@ Exemple de produit de type pack :
 {
   id: "01t0Y000001rBbtQAE",
   reference: "Numerique_2017-Pack numérique 5e toutes matières",
-  price: 19,
   ean: "9791090910386"
 }
 ```
@@ -50,9 +47,8 @@ API : `POST https://api(-dev).lelivrescolaire.fr/sales/commands`
 Les paramètres d'entrée et de sortie sont au format JSON.
 
 **Paramètres d'entrée :**
-- `uai` : UAI du collège à l'origine de la commande
+- `uai` : UAI de l'établissement à l'origine de la commande
 - `products` : Tableau des produits souhaités. Chaque produit est sous le format `{ <EAN_PRODUCT>: <QUANTITE_SOUHAITEE> }`
-- `price` (optionnel) : permet de vérifier que le valeur envoyée est bien égale au prix de la commande générée
 - `vref` (optionnel) : permet de spécifier la référence de votre facture
 
 Exemple d'envoi :
@@ -60,7 +56,6 @@ Exemple d'envoi :
 {
   "uai":"0010079F",
   "products": {"9791090910300":10},
-  "price": 150,
   "vref": "361715"
 }
 ```
@@ -75,7 +70,8 @@ Exemple d'envoi :
     "credits": 378,
     "vref": "361715",
     "createdAt": "2018-07-05T05:26:31.224Z",
-    "expiredAt": "2019-08-01T16:41:21.000Z"
+    "expiredAt": "2019-08-01T16:41:21.000Z",
+    "booksNumber": 2
 }
 ```
 
@@ -85,18 +81,20 @@ Exemple d'envoi :
 * `credits` : estimation du nombre d'appareils autorisés. Cette information est surtout utile pour constater la prise en compte d'une mise à jour de commande.
 * `createdAt` : date de création de la licence au format ISO 8601
 * `expiredAt` : date d'expiration de la licence au format ISO 8601
+* `booksNumber` : le nombre de livre associés à la licence
 
 **Codes d'erreur**
 * `401` : erreur d'authentification, probablement du à l'`apiKey`
 * `400` : erreur dans le format des paramètres d'entrée. Autant que possible, un message décrivant l'erreur complètera le message.
-* `409` : conflit entre le prix envoyé et le prix de la commande qui a été générée.
 
 ## Récupération du statut d'une commande
 
 
 APIs :
-* Via le code de la licence : `GET https://api(-dev).lelivrescolaire.fr/sales/commands/:code`. Renvoie une licence unique.
+* Via le code de la licence : `GET https://api(-dev).lelivrescolaire.fr/sales/commands/:uai`. Renvoie la licence active pour une école donnée, ainsi que toutes les commandes associées
 
+**Paramètres d'entrée :**
+- `uai` : UAI de l'établissement à l'origine de la commande
 
 **Retour d'appel**
 
@@ -105,71 +103,33 @@ Code de réponse : `200`
 Format d'une commande :
 ```
 {
-    "vref": "BC EMLS177442",
-    "school": "0941091A",
-    "code": "Y5WWH7O",
-    "credits": 378,
-    "booksNumber": 1,
-    "createdAt": "2018-07-05T05:26:31.224Z",
-    "expiredAt": "2019-08-01T16:41:21.000Z",
+  "vref": "BC EMLS177442",
+  "school": "0941091A",
+  "code": "Y5WWH7O",
+  "credits": 378,
+  "booksNumber": 1,
+  "createdAt": "2018-07-05T05:26:31.224Z",
+  "expiredAt": "2019-08-01T16:41:21.000Z",
+  "commands": [{
+    "name": "WS6646385",
+    "vref": "WS6646385",
+    "created": "2019-05-15T22:00:00.000Z",
+    "expires": "2020-08-15T22:00:00.000Z",
     "products": [{
       "ean": "9791090910225",
       "books": [
-          "Histoire-Géographie-EMC 6e"
+        "Histoire-Géographie-EMC 6e"
       ],
-      "quantity": 378
+      "quantity": 378,
+      "duration": 12
     }]
-}
-```
-
-## Réaliser une commande complémentaire pour un établissement
-
-### OPTION 1: Je souhaite générer un nouveau code licence
-
-Si vous souhaitez réaliser une nouvelle commande pour un établissement, il vous suffit de repasser par le [workflow de commande initial](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#passage-dune-commande).
-
-### OPTION 2: Je souhaite garder le même code licence
-
-API : `PUT https://api(-dev).lelivrescolaire.fr/sales/commands/:code`
-
-avec `code` le paramètre `code` renvoyé lors de la création de la commande
-
-Les paramètres d'entrée et de sortie sont au format JSON.
-
-**Paramètres d'entrée :**
-- `products` : Tableau des produits souhaités. Chaque produit est sous le format `{ <EAN_PRODUCT>: <QUANTITE_SOUHAITEE> }`
-- `price` (optionnel) : permet de vérifier que le valeur envoyée est bien égale au prix de la commande générée
-- `vref` (optionnel) : permet de spécifier la référence de votre facture
-
-Exemple d'envoi :
-```
-{
-  "products": {"9791090910300":20},
-  "price": 150
-  "vref": "1896155"
-}
-```
-
-ce qui correspond à `20` exemplaires complémentaires du produit `9791090910300`.
-
-**Retour d'appel**
-* Code de réponse : `200`
-* Contenu de la réponse :
-```
-{
-    "school": "0941091A",
-    "code": "Y5WWH7O",
-    "credits": 403,
-    "vref": "1896155"
-    "createdAt": "2018-07-05T05:26:31.224Z",
-    "expiredAt": "2019-08-01T16:41:21.000Z"
+  }]
 }
 ```
 
 **Codes d'erreur**
 * `401` : erreur d'authentification, probablement du à l'`apiKey`
 * `400` : erreur dans le format des paramètres d'entrée. Autant que possible, un message décrivant l'erreur complètera le message.
-* `409` : conflit entre le prix envoyé et le prix de la commande qui a été générée.
 
 ## Créer les référents pour un ou plusieurs établissement(s)
 
