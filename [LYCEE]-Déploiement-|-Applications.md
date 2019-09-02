@@ -7,10 +7,12 @@ Quel que soit votre méthode d'installation, vous aurez besoin d'installer l'app
 
  - AppStore : [https://apps.apple.com/fr/app/lelivrescolaire-fr-lyc%C3%A9e/id1455239230](https://apps.apple.com/fr/app/lelivrescolaire-fr-lyc%C3%A9e/id1455239230)
  - PlayStore : [https://play.google.com/store/apps/details?id=fr.lelivrescolaire.lycee&hl=fr_FR](https://play.google.com/store/apps/details?id=fr.lelivrescolaire.lycee&hl=fr_FR)
- - Windows 7-8-10 *64 bits* :
- - Windows 7-8-10 *32 bits* :
- - MacOS : 
- - Linux (Ubuntu, Debian) : 
+ - Windows 7-8-10 *64 bits* : [https://ci.lls.fr/build/latest/win/Lelivrescolaire.fr.setup_64.exe](https://ci.lls.fr/build/latest/win/Lelivrescolaire.fr.setup_64.exe)
+ - Windows 7-8-10 *32 bits* : [https://ci.lls.fr/build/latest/win/Lelivrescolaire.fr.setup_32.exe](https://ci.lls.fr/build/latest/win/Lelivrescolaire.fr.setup_32.exe)
+ - MacOS 10.10+ *64 bits* : [https://ci.lls.fr/build/latest/mac/Lelivrescolaire.fr.dmg](https://ci.lls.fr/build/latest/mac/Lelivrescolaire.fr.dmg)
+ - Linux *64 bits* (Ubuntu 12.04+, Debian 8+) : 
+   - .deb [https://ci.lls.fr/build/latest/linux/Lelivrescolaire.fr.deb](https://ci.lls.fr/build/latest/linux/Lelivrescolaire.fr.deb)
+   - .AppImage [https://ci.lls.fr/build/latest/linux/Lelivrescolaire.fr.AppImage](https://ci.lls.fr/build/latest/linux/Lelivrescolaire.fr.AppImage)
 
 ### 2. Récupérez les contenus *(optionnel)*
 
@@ -173,7 +175,90 @@ Tutoriel vidéo - iOS : <https://www.youtube.com/watch?v=5rAsP0CdMJ0&list=PLrkh
 
 ## Installation depuis un serveur local (http://), un serveur distant (http://) ou un emplacement fichier (file://)
 
-*Disponibilité : iOS, Android, Windows, Linux, MacOS*
+*Disponibilité : Windows, Linux, MacOS*
+
+### Depuis un serveur local ou distant (http://)
+- Etape 1: Télécharger l’application via [https://www.lelivrescolaire.fr/applications](https://www.lelivrescolaire.fr/applications)
+
+- Etape 2: Copier l’exécutable dans un répertoire accessible sur le serveur Web local ou distant
+
+  Exemple: 
+  [http://le-serveur-web-de-mon-lycee.net/applications-lycee/](http://le-serveur-web-de-mon-lycee.net/applications-lycee/)
+
+
+  L’URL de l’application Windows 64bits sera:
+  [http://le-serveur-web-de-mon-lycee.net/applications-lycee/Lelivrescolaire.fr.setup_64.exe](http://le-serveur-web-de-mon-lycee.net/applications-lycee/Lelivrescolaire.fr.setup_64.exe)
+
+- Etape 3: Ouvrez une session sur un poste (PC Windows) sur lequel vous souhaitez installer l’application Lelivrescolaire.fr
+  - Lancer votre navigateur et entrez l’URL:
+http://le-serveur-web-de-mon-lycee.net/applications-lycee/Lelivrescolaire.fr.setup_64.exe
+
+- Etape 4: Vous pouvez maintenant télécharger et installer l’application sans passer par votre connexion internet !
+
+
+### Depuis un répertoire partagé sur le réseau (partage NFS, Samba, lecteur réseau)
+
+- Etape 1: Télécharger l’application via [https://www.lelivrescolaire.fr/applications](https://www.lelivrescolaire.fr/applications)
+
+- Etape 2: Copier l’exécutable dans le répertoire partagé de votre établissement
+
+
+  Exemple:   F:\repertoire_partage\applications\Lelivrescolaire.fr.setup_64.exe
+
+- Etape 3: 
+  - Ouvrez une session sur un poste (PC Windows) sur lequel vous souhaitez installer l’application Lelivrescolaire.fr
+  - Lancer « Explorateur de fichiers »
+  - Ouvrez le répertoire partagé
+  - Lancer l'installation
+
+- Etape 4: Vous pouvez maintenant installer l’application sans passer par votre connexion internet !
+
+
+
+## Installation de l’application en mode silencieux
+
+
+*Disponibilité : Windows*
+
+- Ouvrez un « invite de commande » (cmd.exe)
+- Déplacer vous dans le dossier contenant l’application
+- Saisissez le nom de l’application suivi de   `/S`
+
+*Exemple*
+
+_Installation de l'application pour Windows 64bits en mode silencieux_
+
+```cmd
+c:\> cd Téléchargements
+c:\> Lelivrescolaire.fr.setup_64.exe /S
+```
+
+
+## Installation de l’application en changeant le répertoire de destination
+
+*Disponibilité : Windows*
+
+
+_Supposons que vous avez téléchargé l’application dans le lecteur C et dans le dossier « Téléchargements »_
+
+_Supposons que vous souhaitez installer l’application dans le lecteur F et dans le dossier « applications_lycee »_
+
+- Ouvrez un « invite de commande » (cmd.exe)
+- Déplacer vous dans le dossier contenant l’application
+- Saisissez le nom de l’application suivi de   /D=F:\applications_lycee
+
+*Exemple*
+
+_Installation de l'application pour Windows 64bits dans le dossier `F:\applications_lycee`_
+
+```cmd
+c:\> cd Téléchargements
+c:\> Lelivrescolaire.fr.setup_64.exe /D=F:\applications_lycee
+```
+
+> ⚠️ **Attention**: Le dossier de l’application ne doit pas contenir d’espace  
+
+
 
 [@TODO]
 
