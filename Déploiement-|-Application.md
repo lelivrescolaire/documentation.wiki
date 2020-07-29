@@ -19,8 +19,6 @@ Quel que soit votre méthode d'installation, vous aurez besoin d'installer l'app
 
 Si vous prévoyez de **ne pas télécharger le contenu sur chaque appareil manuellement,** vous allez avoir besoin de récupérer les contenus à déployer sous forme de fichier `.ZIP`.
 
-Pour cela, vous pouvez simplement utiliser l'utilitaire suivant : [@TODO]
-
 Des ZIPs pré-générés sont disponibles [ici](https://ci.lls.fr/build/latest/index.html)
 
 Ces zips peuvent être utilisés tel quels, ou combinés en zips multi-manuels:
@@ -123,7 +121,6 @@ Android :
 
 Tutoriel vidéo : [https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v&index=1](https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v&index=1)
 
-[@TODO : à refaire avec l'application lycée]
 
 ## ZuluDesk
 
@@ -153,7 +150,6 @@ Tutoriel vidéo : [https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ
 
 9. Une fois que vous avez lancé l’application sur tous les iPads, **vous pouvez supprimer la configuration dans Zuludesk** car celle-ci n’est plus utile. Pour cela, retourner dans l’édition de l’application, décochez la case `Application la configuration Gérée` et enregistrez vos modifications. Rassurez-vous, la licence sera toujours enregistrée sur les iPads. 
 
-**[@TODO : comment gérer le déploiement de contenu ?]** 
 
 ## MobileIron
 
@@ -265,7 +261,7 @@ c:\> Lelivrescolaire.fr.setup_64.exe /D=F:\applications_lycee
 
 ## Installation des contenus des manuels numériques depuis un serveur local
 
-1. Générez un fichier .ZIP avec les manuels qui vous intéressent en vous rendant ici : @TODO
+1. Générez un fichier .ZIP avec les manuels qui vous intéressent en vous rendant ici : https://ci.lls.fr/build/latest/index.html
 
 2. Copiez le fichier .ZIP sur votre serveur local
 
