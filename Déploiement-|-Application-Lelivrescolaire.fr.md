@@ -4,7 +4,7 @@
 # Avant toute chose...
 
 ### 1. Téléchargez l'application
-Quel que soit votre méthode d'installation, vous aurez besoin d'installer l'application "Lelivrescolaire.fr Lycée". Vous trouverez ci-dessous les liens de téléchargement correspond aux différentes plateformes :
+Quel que soit votre méthode d'installation, vous aurez besoin d'installer l'application "Lelivrescolaire.fr". Vous trouverez ci-dessous les liens de téléchargement correspond aux différentes plateformes :
 
  - AppStore : [https://apps.apple.com/fr/app/lelivrescolaire-fr-lyc%C3%A9e/id1455239230](https://apps.apple.com/fr/app/lelivrescolaire-fr-lyc%C3%A9e/id1455239230)
  - PlayStore : [https://play.google.com/store/apps/details?id=fr.lelivrescolaire.lycee&hl=fr_FR](https://play.google.com/store/apps/details?id=fr.lelivrescolaire.lycee&hl=fr_FR)
@@ -77,7 +77,7 @@ Android :
 
 1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](https://ci.lls.fr/build/latest/index.html)
 2. Rendez-vous dans la console web AirWatch
-3. Dans l'onglet Applications et livres, choisir Affichage en liste et ajoutez l'application "Lelivrescolaire.fr Lycée" ([comment récupérer l'application ?](http://test.com)) 
+3. Dans l'onglet Applications et livres, choisir Affichage en liste et ajoutez l'application "Lelivrescolaire.fr" ([comment récupérer l'application ?](http://test.com)) 
 4. Dans l'onglet `Applications et livres`, allez à l'onglet `Web` et cliquez `Ajouter application` avec les paramètres suivants: 
    - **Plateforme**:  `Android`, 
     - **URL** : `lls://commands/license-activate/content-load/?path=file%3A%2F%2F%2Fstorage%2Fsdcard1%2Fall.zip&code=LICENSE` (en remplaçant `LICENSE` par la license réelle et le paramètre `path` par l'emplacement du fichier zip des livres), 
@@ -90,7 +90,7 @@ Android :
 
 ## Kwartz
 
-1. Créez un équipement pilote en installant sur une tablette l'application "Lelivrescolaire.fr Lycée" ([comment récupérer l'application ?](http://test.com)) 
+1. Créez un équipement pilote en installant sur une tablette l'application "Lelivrescolaire.fr" ([comment récupérer l'application ?](http://test.com)) 
 
 2. S'assurer que cet équipement pilote est connecté à Kwartz
     
@@ -126,7 +126,7 @@ Tutoriel vidéo : [https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ
 
 1. Cliquez sur `Apps` puis `Ajoutez une app`
 
-2. cherchez `lelivrescolaire.fr` puis cliquez sur `Ajouter` pour l'application `Lelivrescolaire.fr Lycée`
+2. cherchez `lelivrescolaire.fr` puis cliquez sur `Ajouter` pour l'application `Lelivrescolaire.fr`
 
 3. Sélectionnez le groupe d'appareil auquel rattacher l'application
 
@@ -134,7 +134,7 @@ Tutoriel vidéo : [https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ
 
 5. Si vous n’êtes pas en « Volume Program Purchase » , un message va apparaitre sur les tablette pour valider l’installation de l’application. `Validez` et l’application s’installera automatiquement
 
-6. Retournez sur la liste de vos applications sur ZuluDesk. Editez l'application Lelivrescolaire.fr Lycée. 
+6. Retournez sur la liste de vos applications sur ZuluDesk. Editez l'application Lelivrescolaire.fr. 
 
 7. Cliquez sur `Options avancées` puis `Appliquer la configuration gérée ` puis copiez-collez le texte suivant en remplaçant `1234` par le code licence que vous avez reçu : 
 ```
@@ -155,7 +155,7 @@ Tutoriel vidéo : [https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ
 
 [Lien vers la documentation MobileIron](https://www.evernote.com/shard/s50/client/snv?noteGuid=bd02e628-0d32-40c3-9c2d-6996b165a215&noteKey=7fb4d70abba2faf0&sn=https%3A%2F%2Fwww.evernote.com%2Fshard%2Fs50%2Fsh%2Fbd02e628-0d32-40c3-9c2d-6996b165a215%2F7fb4d70abba2faf0&title=Installation%2Bdes%2Bapplications%2BLelivrescolaire%2Bvia%2Ble%2BMDM%2BMobileIron)
 
-***Cette documentation est spécifique aux applications de collège, mais les manipulations à effectuer sont les mêmes avec l'application `Lelivrescolaire.fr Lycée`***
+***Cette documentation est spécifique aux applications de collège, mais les manipulations à effectuer sont les mêmes avec l'application `Lelivrescolaire.fr`***
 
 Tutoriel vidéo iOS : <https://www.youtube.com/watch?v=nRU2Y32L_s0&list=PLrkh0FrxZNQ9ukAKfJDjhLfVetAuRFbiz&index=3>
 
@@ -163,7 +163,7 @@ Tutoriel vidéo iOS : <https://www.youtube.com/watch?v=nRU2Y32L_s0&list=PLrkh0Fr
 
 [Lien vers la documentation Cisco Meraki](https://www.evernote.com/shard/s50/client/snv?noteGuid=e7288731-b5b3-43b0-b244-bbaeb006ad4e&noteKey=e3e8e0d089b02fc6feadfb1b4784b1ba&sn=https%3A%2F%2Fwww.evernote.com%2Fshard%2Fs50%2Fsh%2Fe7288731-b5b3-43b0-b244-bbaeb006ad4e%2Fe3e8e0d089b02fc6feadfb1b4784b1ba&title=Installation%2Bdes%2Bapplications%2BLelivrescolaire%2Bvia%2Ble%2BMDM%2BMeraki%2Bde%2BCisco)
 
-***Cette documentation est spécifique aux applications de collège, mais les manipulations à effectuer sont les mêmes avec l'application `Lelivrescolaire.fr Lycée`***
+***Cette documentation est spécifique aux applications de collège, mais les manipulations à effectuer sont les mêmes avec l'application `Lelivrescolaire.fr`***
 
 Tutoriel vidéo - iOS : <https://www.youtube.com/watch?v=5rAsP0CdMJ0&list=PLrkh0FrxZNQ9ukAKfJDjhLfVetAuRFbiz&index=1>
 
@@ -265,7 +265,7 @@ c:\> Lelivrescolaire.fr.setup_64.exe /D=F:\applications_lycee
 
 2. Copiez le fichier .ZIP sur votre serveur local
 
-3. Installez l'application Lelivrescolaire.fr Lycée sur les ordinateurs que vous voulez déployer
+3. Installez l'application Lelivrescolaire.fr sur les ordinateurs que vous voulez déployer
 
 4. Créez et copiez un webclip (raccourci web) sur ces ordinauters. Le lien de ce webclip doit être `lls://commands/license-activate/content-load/?path=http://192.168.1.78/mesmanuels/lelivrescolaire.zip&code=LICENSE` (en remplaçant `LICENSE` par la license réelle et le paramètre `path` par l'emplacement du fichier zip des livres sur votre serveur local)
   
