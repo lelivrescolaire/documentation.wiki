@@ -1,6 +1,4 @@
 
-
-
 # Avant toute chose...
 
 ### 1. Téléchargez l'application
@@ -80,7 +78,7 @@ Android :
 3. Dans l'onglet Applications et livres, choisir Affichage en liste et ajoutez l'application "Lelivrescolaire.fr" ([comment récupérer l'application ?](http://test.com)) 
 4. Dans l'onglet `Applications et livres`, allez à l'onglet `Web` et cliquez `Ajouter application` avec les paramètres suivants: 
    - **Plateforme**:  `Android`, 
-    - **URL** : `lls://commands/license-activate/content-load/?path=file%3A%2F%2F%2Fstorage%2Fsdcard1%2Fall.zip&code=LICENSE` (en remplaçant `LICENSE` par la license réelle et le paramètre `path` par l'emplacement du fichier zip des livres), 
+    - **URL** : `lls://commands/license-activate/content-load/?path=file:///storage/sdcard1/all.zip&code=LICENSE` (en remplaçant `LICENSE` par la license réelle et le paramètre `path` par l'emplacement du fichier zip des livres), 
     - **Activez** `Déploiement automatique` et `Ajouter à l'écran d'accueil`
     
 5.   Affecter les applications et sites web aux terminaux visés.
@@ -100,7 +98,7 @@ Android :
 
 5. Dans l'onglet `Documents`, choisir `Raccourcis`, saisir une URL simple et existante comme  [www.android.com](http://www.android.com/) puis `Ajouter`
 
-6. Cliquer sur l'URL pour l'éditer et changer l'adresse en `lls://commands/license-activate/content-load/?path=file%3A%2F%2F%2Fstorage%2Fsdcard1%2Fall.zip&code=LICENSE` (en remplaçant `LICENSE` par la license réelle et le paramètre `path` par l'emplacement du fichier zip des livres), 
+6. Cliquer sur l'URL pour l'éditer et changer l'adresse en `lls://commands/license-activate/content-load/?path=file:///storage/sdcard1/all.zip&code=LICENSE` (en remplaçant `LICENSE` par la licence réelle et le paramètre `path` par l'emplacement du fichier zip des livres), 
     
 7.   Dans l'onglet `Profil`, faire `Nouveau profil` et y ajouter le raccourci défini précédemment
     
@@ -120,7 +118,6 @@ Android :
 ## Jamf Pro / Casper Suite
 
 Tutoriel vidéo : [https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v&index=1](https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ9xR61ddd0A9kL8K6yt4a7v&index=1)
-
 
 ## ZuluDesk
 
@@ -150,6 +147,7 @@ Tutoriel vidéo : [https://www.youtube.com/watch?v=Y14999-UPL0&list=PLrkh0FrxZNQ
 
 9. Une fois que vous avez lancé l’application sur tous les iPads, **vous pouvez supprimer la configuration dans Zuludesk** car celle-ci n’est plus utile. Pour cela, retourner dans l’édition de l’application, décochez la case `Application la configuration Gérée` et enregistrez vos modifications. Rassurez-vous, la licence sera toujours enregistrée sur les iPads. 
 
+**[@TODO : comment gérer le déploiement de contenu ?]** 
 
 ## MobileIron
 
@@ -261,21 +259,23 @@ c:\> Lelivrescolaire.fr.setup_64.exe /D=F:\applications_lycee
 
 ## Installation des contenus des manuels numériques depuis un serveur local
 
-1. Générez un fichier .ZIP avec les manuels qui vous intéressent en vous rendant ici : https://ci.lls.fr/build/latest/index.html
+*Disponibilité : Windows, Android*
+
+1. Générez un fichier .ZIP avec les manuels qui vous intéressent en vous rendant  [ici](https://ci.lls.fr/build/latest/index.html)
 
 2. Copiez le fichier .ZIP sur votre serveur local
 
 3. Installez l'application Lelivrescolaire.fr sur les ordinateurs que vous voulez déployer
 
-4. Créez et copiez un webclip (raccourci web) sur ces ordinauters. Le lien de ce webclip doit être `lls://commands/license-activate/content-load/?path=http://192.168.1.78/mesmanuels/lelivrescolaire.zip&code=LICENSE` (en remplaçant `LICENSE` par la license réelle et le paramètre `path` par l'emplacement du fichier zip des livres sur votre serveur local)
+4. Créez et copiez un webclip (raccourci web) sur ces ordinateurs. Le lien de ce webclip doit être `lls://commands/license-activate/content-load/?path=http://192.168.1.78/mesmanuels/lelivrescolaire.zip&code=LICENSE` (en remplaçant `LICENSE` par la licence réelle et le paramètre `path` par l'emplacement du fichier zip des livres sur votre serveur local)
   
 5.   Une fois l'installation terminée, sur chaque ordinateur ouvrir le raccourci pour terminer la configuration
 
-## Installation depuis une carte SD ou stockage interne
+## Installation depuis une carte SD ou stockage interne vers une tablette Android
 
 *Disponibilité : Android*
 
-Ce mode permet aux utilisateurs de supprimer les données de livres depuis l'application.
+Étapes à réaliser pour installer les contenus sur les tablettes, depuis une carte SD ou depuis le stockage interne de celles ci .  Ce mode permet aux utilisateurs de supprimer les données de livres depuis l'application.
 
 1. [Téléchargez le ZIP contenant les contenus des manuels à déployer](https://ci.lls.fr/build/latest/index.html)    
 
@@ -285,11 +285,13 @@ Ce mode permet aux utilisateurs de supprimer les données de livres depuis l'app
 
 4. Utilisez les commandes `content-load` et `license-activate` pour procéder à la copie du contenu sur l'appareil et activer la licence : 
     ```
-    lls://commands/license-activate/content-load?code=LICENSE&path=sdcard://fr.lelivrescolaire.fr/files/monzip.zip
+    lls://commands/license-activate/content-load?code=LICENSE&path=sdcard:///fr.lelivrescolaire.lycee/files/monzip.zip
     ```
    en remplaçant `LICENSE` par le code licence de l'établissement et le paramètre `path` par l'emplacement du fichier zip 
 
 5. Vous devriez avoir un message de confirmation d'installation / activation
+
+Vous pouvez également ajouter le paramètre `?storage_location=external` si vous souhaitez installer le contenu sur une carte SD amovible plûtot que dans le stockage interne de la tablette.
 
 ## Lecture directe depuis carte SD ou stockage interne (dézippé)
 
@@ -346,7 +348,7 @@ Tutoriel vidéo : <https://www.youtube.com/watch?v=BZYc3xgVIuw&list=PLrkh0FrxZNQ
 
 **Cette méthode ne permet pas de télécharger les contenus pour en disposer hors-connexion,** mais permet d'activer les applications à partir du code licence de l'établissement, afin de permettre l'accès au contenu complet pour les utilisateur.
 
-Que ce soit via le MDM natif d'Apple ou d'autres MDM type ZuluDesk, plusieurs sysèmes donnent la possibilité d'appliquer une configuration à des flottes d'iPad dans un format `plist`.
+Que ce soit via le MDM natif d'Apple ou d'autres MDM type ZuluDesk, plusieurs systèmes donnent la possibilité d'appliquer une configuration à des flottes d'iPad dans un format `plist`.
 
 Pour activer des iPad par cette méthode, copiez-collez le texte suivant en remplaçant `1234` par le code licence que vous avez reçu : 
 ```
@@ -402,7 +404,8 @@ lls://commands/user-login/resource-open?username=test&password=pswd&bookId=84762
 
 Paramètres :
 - `bookIds`  | _optional_ | Array\<Int> : liste des IDs des manuels à télécharger dans le cas d'un chargement souhaité en mode "online"
-- `path` | _optional_ | String : lien vers un ZIP de contenu à traiter par l'application. Tous les schémas d'URLs sont à priori disponibles : `http(s)://`, `file://`, `sd://`. 
+- `path` | _optional_ | String : lien vers un ZIP de contenu à traiter par l'application. Tous les schémas d'URLs sont à priori disponibles : `http(s)://`, `file:///`, `sdcard:///`.
+- `storage_location` | _optional_ | `"internal"|"external"` : (Android uniquement) permet de demander à l'application de télécharger le contenu plutôt vers le stockage "interne" (c'est le cas en l'absence du paramètre), soit le stockage "externe" (carte SD amovible).
 
 Le zip doit contenir les chapitres sous la forme : 
 ```
@@ -432,7 +435,7 @@ Exemple : lls://commands/content-load?bookIds=[6067403, 6067399]
 
 ```
 Exemple : 
- - path : file://somewhere/in/device/content.zip
+ - path : file:///somewhere/in/device/content.zip
  - commande : lls://commands/content-load?path=file%3A%2F%2Fsomewhere%2Fin%2Fdevice%2Fcontent.zip
 ```
 
