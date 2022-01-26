@@ -50,13 +50,19 @@ Les paramètres d'entrée et de sortie sont au format JSON.
 - `uai` : UAI de l'établissement à l'origine de la commande
 - `products` : Tableau des produits souhaités. Chaque produit est sous le format `{ <EAN_PRODUCT>: <QUANTITE_SOUHAITEE> }`
 - `vref` (optionnel) : permet de spécifier la référence de votre facture
+- `deployEmail1` (optionnel) : permet de spécifier l'email de référent
+- `deployEmail2` (optionnel) : permet de spécifier l'email de référent 2
+- `billingEmail` (optionnel) : permet de spécifier l'email de facturation
 
 Exemple d'envoi :
 ```
 {
   "uai":"0010079F",
   "products": {"9791090910300":10},
-  "vref": "361715"
+  "vref": "361715",
+  "deployEmail1":"deployEmail1@lelivrescolaire.fr",
+  "deployEmail2":"deployEmail2@lelivrescolaire.fr",
+  "billingEmail":"billinEmail@lelivrescolaire.fr"
 }
 ```
 
