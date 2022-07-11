@@ -53,6 +53,7 @@ Les paramètres d'entrée et de sortie sont au format JSON.
 - `deployEmail1` (optionnel) : permet de spécifier l'email de référent
 - `deployEmail2` (optionnel) : permet de spécifier l'email de référent 2
 - `billingEmail` (optionnel) : permet de spécifier l'email de facturation
+- `garComment` (optionnel) : permet de spécifier le code projet ressource (anciennement commentaire GAR)
 
 Exemple d'envoi :
 ```
