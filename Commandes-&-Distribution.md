@@ -1,9 +1,11 @@
 # Workflow de commande automatique
 
-1. [Récupération du catalogue produit](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-catalogue-produit)
-2. [Commander pour un établissement](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#passage-dune-commande)
-3. [Récupérer le statut de la commande](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#r%C3%A9cup%C3%A9ration-du-statut-dune-commande)
-4. [Créer les référents pour un ou plusieurs établissement(s)](https://github.com/lelivrescolaire/documentation/wiki/Commandes-&-Distribution#cr%C3%A9er-les-r%C3%A9f%C3%A9rents-pour-un-ou-plusieurs-%C3%A9tablissements)
+1. [Récupération du catalogue produit](#r%C3%A9cup%C3%A9ration-du-catalogue-produit)
+2. [Commander pour un établissement](#passage-dune-commande)
+3. [Récupérer le statut de la commande](#r%C3%A9cup%C3%A9ration-du-statut-dune-commande)
+4. [Créer les référents pour un ou plusieurs établissement(s)](#cr%C3%A9er-les-r%C3%A9f%C3%A9rents-pour-un-ou-plusieurs-%C3%A9tablissements)
+5. [Exporter toutes les commandes de l'année scolaire en cours](#exporter-toutes-les-commandes-de-lann%C3%A9e-scolaire-en-cours)
+6. [Exporter tous les abonnements GAR des commandes de l'année scolaire en cours](#exporter-tous-les-abonnements-gar-correspondant-aux-commandes-de-lann%C3%A9e-scolaire-en-cours)
 
 ## Environnements
 
@@ -63,7 +65,7 @@ Exemple d'envoi :
   "vref": "361715",
   "deployEmail1":"deployEmail1@lelivrescolaire.fr",
   "deployEmail2":"deployEmail2@lelivrescolaire.fr",
-  "billingEmail":"billinEmail@lelivrescolaire.fr"
+  "billingEmail":"billinEmail@lelivrescolaire.fr",
 }
 ```
 
@@ -193,3 +195,111 @@ Exemple d'envoi :
 **Codes d'erreur**
 * `401` : erreur d'authentification, probablement du à l'`apiKey`
 * `400` : erreur dans le format des paramètres d'entrée. Autant que possible, un message décrivant l'erreur complètera le message.
+
+
+## Exporter toutes les commandes de l'année scolaire en cours
+
+API : `GET https://api(-dev).lelivrescolaire.fr/sales/export/commands`
+
+Les paramètres d'entrée et de sortie sont au format JSON.
+
+**Paramètres d'entrée :**
+
+- `year` : *(optionnel)* détermine l'année scolaire souhaitée pour l'export des ventes. [default = currentYear]. A noter que cette valeur correspond au "début d'année". Par exemple 2022 correspond à l'année scolaire 2022-2023.
+
+
+Exemple d'envoi :
+```
+{ year: 2022 }
+```
+
+**Retour d'appel**
+* Code de réponse : `200`
+* Contenu de la réponse :
+```
+{
+  "commands": [
+    {
+      "id": "0060Y000003Zr5KQAS",
+      "name": "SOME COMMANDE",
+      "recordType": "Manuels_num_riques",
+      "vref": "SOME BILLING REF",
+      "code": "4MYYA6SWZ",
+      "amount": 1151.55,
+      "amountIncludingTaxes": 1214.89,
+      "closeDate": "2016-12-15",
+      "discount": null,
+      "discountDistributor": 10,
+      "taxesPercentage": 5.5,
+      "amountTaxes": 63.34,
+      "items": [
+        {
+          "id": "00k0Y000006UIbiQAG",
+          "code": "NUM10A_HG5_2016",
+          "salesPrice": 8.53,
+          "totalPrice": 1214.88525,
+          "totalPriceWithProductDiscount": 1349.87,
+          "quantity": 150,
+          "discount": null,
+          "tva": 5.5,
+          "totalPriceWithoutTaxesWithProductDiscount": 1279.5
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Codes d'erreur**
+* `401` : erreur d'authentification, probablement du à l'`apiKey`
+
+
+## Exporter tous les abonnements GAR correspondant aux commandes de l'année scolaire en cours
+
+***/!\ Cet appel peut prendre plusieurs dizaines de secondes, le temps de récupération des abonnements étant relativement lent selon le nombre d'établissements concernés.***
+
+API : `GET https://api(-dev).lelivrescolaire.fr/sales/export/gar-subscriptions`
+
+Les paramètres d'entrée et de sortie sont au format JSON.
+
+**Paramètres d'entrée :**
+
+- `year` : *(optionnel)* détermine l'année scolaire souhaitée pour l'export des abonnements. [default = currentYear]. A noter que cette valeur correspond au "début d'année". Par exemple 2022 correspond à l'année scolaire 2022-2023.
+
+
+Exemple d'envoi :
+```
+{ year: 2022 }
+```
+
+**Retour d'appel**
+* Code de réponse : `200`
+* Contenu de la réponse :
+```
+{
+  "subscriptions": [
+    {
+      "idAbonnement": "53678103-20137482",
+      "idDistributeurCom": "524383585_0000000000000000",
+      "idRessource": "ark:/27704/20137482",
+      "typeIdRessource": "ark",
+      "libelleRessource": "Mathématiques 1re Technologique 2021",
+      "debutValidite": "2022-04-03T17:38:48.000+02:00",
+      "finValidite": "2023-08-15T00:00:00.000+02:00",
+      "anneeFinValidite": "2022-2023",
+      "uaiEtab": "9999999P",
+      "categorieAffectation": "transferable",
+      "typeAffectation": "INDIV",
+      "nbLicenceGlobale": "17",
+      "publicCible": [
+        "ELEVE",
+        "ENSEIGNANT",
+        "DOCUMENTALISTE"
+      ]
+    }
+  ]
+}
+```
+
+**Codes d'erreur**
+* `401` : erreur d'authentification, probablement du à l'`apiKey`
